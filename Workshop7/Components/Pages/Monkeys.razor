@@ -1,0 +1,164 @@
+﻿@page "/monkeys"
+
+<h3>Monkeys</h3>
+
+@if (monkeys == null || monkeys.Count == 0)
+{
+    <p><strong>No monkeys found</strong></p>
+}
+else
+{
+    <div class="monkey-container">
+        @foreach (var monkey in monkeys)
+        {
+            <div class="monkey-card">
+                <img src="@monkey.Image" alt="@monkey.Name" />
+
+                <h3>@monkey.Name</h3>
+                <p><strong>Location:</strong> @monkey.Location</p>
+                <p><strong>Population:</strong> @monkey.Population</p>
+                <p><strong>Details:</strong> @monkey.Details</p>
+
+                <p>
+                    <strong>Coordinates:</strong><br />
+                    Latitude: @monkey.Latitude<br />
+                    Longitude: @monkey.Longitude
+                </p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    public class Monkey
+    {
+        public string Name { get; set; }
+        public string Location { get; set; }
+        public string Details { get; set; }
+        public string Image { get; set; }
+        public int Population { get; set; }
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
+    }
+
+    private List<Monkey> monkeys = new()
+    {
+        new Monkey {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Details = "Baboons are African and Arabian Old World monkeys belonging to the genus Papio.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg",
+            Population = 10000,
+            Latitude = -8.783195,
+            Longitude = 34.508523
+        },
+        new Monkey {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Details = "Capuchin monkeys are New World monkeys of the subfamily Cebinae.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg",
+            Population = 23000,
+            Latitude = 12.769013,
+            Longitude = -85.602364
+        },
+        new Monkey {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Details = "The blue monkey is native to Central and East Africa.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg",
+            Population = 12000,
+            Latitude = 1.957709,
+            Longitude = 37.297204
+        },
+        new Monkey {
+            Name = "Squirrel Monkey",
+            Location = "Central & South America",
+            Details = "Squirrel monkeys are New World monkeys of genus Saimiri.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/saimiri.jpg",
+            Population = 11000,
+            Latitude = -8.783195,
+            Longitude = -55.491477
+        },
+        new Monkey {
+            Name = "Golden Lion Tamarin",
+            Location = "Brazil",
+            Details = "The golden lion tamarin is a small New World monkey.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/tamarin.jpg",
+            Population = 19000,
+            Latitude = -14.235004,
+            Longitude = -51.92528
+        },
+        new Monkey {
+            Name = "Howler Monkey",
+            Location = "South America",
+            Details = "Howler monkeys are among the largest New World monkeys.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/alouatta.jpg",
+            Population = 8000,
+            Latitude = -8.783195,
+            Longitude = -55.491477
+        },
+        new Monkey {
+            Name = "Japanese Macaque",
+            Location = "Japan",
+            Details = "Japanese macaque is also known as the snow monkey.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/macasa.jpg",
+            Population = 1000,
+            Latitude = 36.204824,
+            Longitude = 138.252924
+        },
+        new Monkey {
+            Name = "Mandrill",
+            Location = "Cameroon, Gabon, Congo",
+            Details = "Mandrills are closely related to baboons.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/mandrill.jpg",
+            Population = 17000,
+            Latitude = 7.369722,
+            Longitude = 12.354722
+        },
+        new Monkey {
+            Name = "Proboscis Monkey",
+            Location = "Borneo",
+            Details = "The proboscis monkey is known for its long nose.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/borneo.jpg",
+            Population = 15000,
+            Latitude = 0.961883,
+            Longitude = 114.55485
+        },
+        new Monkey {
+            Name = "Sebastian",
+            Location = "Seattle",
+            Details = "Lives with James and loves Android!",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/sebastian.jpg",
+            Population = 1,
+            Latitude = 47.606209,
+            Longitude = -122.332071
+        },
+        new Monkey {
+            Name = "Henry",
+            Location = "Phoenix",
+            Details = "Travels the world with Heather.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg",
+            Population = 1,
+            Latitude = 33.448377,
+            Longitude = -112.074037
+        },
+        new Monkey {
+            Name = "Red-shanked douc",
+            Location = "Vietnam",
+            Details = "One of the most colorful primates.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/douc.jpg",
+            Population = 1300,
+            Latitude = 16.111648,
+            Longitude = 108.262122
+        },
+        new Monkey {
+            Name = "Mooch",
+            Location = "Seattle",
+            Details = "Lives with Heather and loves iOS!",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/Mooch.PNG",
+            Population = 1,
+            Latitude = 47.608013,
+            Longitude = -122.335167
+        }
+    };
+}
